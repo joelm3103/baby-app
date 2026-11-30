@@ -12,8 +12,8 @@ fun aboutVersionLine(versionName: String, versionCode: Int, debug: Boolean): Str
     return "Version $versionName (build $versionCode) \u00b7 $flavour"
 }
 
-/** Where the source lives. Opened from the About card, and named so the label and the link cannot drift. */
-const val SOURCE_REPOSITORY_URL: String = "https://github.com/joelm3103/baby-app"
+/** Public GitHub Releases repository used by the update checker and the About screen. */
+const val RELEASE_REPOSITORY_URL: String = "https://github.com/joelm3103/bl-releases"
 
 /**
  * The credits, as the About card shows them.

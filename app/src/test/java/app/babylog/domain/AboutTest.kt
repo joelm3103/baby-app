@@ -30,6 +30,5 @@ class AboutTest {
     @Test
     fun `the credits name the children this app is for`() {
         assertEquals("Built by joelm3103, for Kai and Levi.", ABOUT_CREDITS)
-        assertTrue(SOURCE_REPOSITORY_URL.startsWith("https://github.com/"))
     }
 }

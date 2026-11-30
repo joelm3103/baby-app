@@ -1,5 +1,6 @@
 package app.babylog.data.update
 
+import app.babylog.domain.RELEASE_REPOSITORY_URL
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -94,18 +95,18 @@ class UpdateCheckTest {
     }
 
     @Test
-    fun theApiEndpointIsDerivedFromTheOneRepositoryLink() {
+    fun theReleaseApiAndPageUseThePublicReleaseRepository() {
         assertEquals(
-            "https://api.github.com/repos/joelm3103/baby-app/releases/latest",
-            releasesApiFor("https://github.com/joelm3103/baby-app"),
+            "https://api.github.com/repos/joelm3103/bl-releases/releases/latest",
+            releasesApiFor(RELEASE_REPOSITORY_URL),
         )
         assertEquals(
-            "https://api.github.com/repos/joelm3103/baby-app/releases/latest",
-            releasesApiFor("https://github.com/joelm3103/baby-app/"),
+            "https://api.github.com/repos/joelm3103/bl-releases/releases/latest",
+            releasesApiFor("https://github.com/joelm3103/bl-releases/"),
         )
         assertEquals(
-            "https://github.com/joelm3103/baby-app/releases/latest",
-            releasesPageFor("https://github.com/joelm3103/baby-app"),
+            "https://github.com/joelm3103/bl-releases/releases/latest",
+            releasesPageFor(RELEASE_REPOSITORY_URL),
         )
         assertNull(releasesApiFor("https://github.com/joelm3103"))
     }

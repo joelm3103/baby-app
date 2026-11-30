@@ -50,7 +50,7 @@ import app.babylog.data.sync.SyncState
 import app.babylog.BuildConfig
 import app.babylog.domain.ABOUT_CREDITS
 import app.babylog.domain.Child
-import app.babylog.domain.SOURCE_REPOSITORY_URL
+import app.babylog.domain.RELEASE_REPOSITORY_URL
 import app.babylog.data.update.UpdateStatus
 import app.babylog.data.update.releasesPageFor
 import app.babylog.domain.updateStatusLine
@@ -1067,12 +1067,11 @@ private fun ChildEditor(
 }
 
 /**
- * What this build is, and where it came from.
+ * The installed build and its GitHub release links.
  *
  * The version comes from [BuildConfig], not from a typed string: this is the row a parent would quote in
  * a bug report, and a Settings screen that disagreed with the installed APK is worse than one that says
- * nothing. The repository is opened with an `ACTION_VIEW` intent rather than being printed as text, which
- * is the difference between a credit and a treasure hunt.
+ * nothing. Release links open in the browser through `ACTION_VIEW`.
  */
 @Composable
 private fun AboutContent(
@@ -1117,11 +1116,11 @@ private fun AboutContent(
             label = if (offersRelease) "Open the release" else "Check now",
             onClick = {
                 if (offersRelease) {
-                    // A phone with no browser gets nothing rather than a crash, the same rule the repository
+                    // A phone with no browser gets nothing rather than a crash, the same rule the releases
                     // button follows.
                     runCatching {
                         context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse(releasesPageFor(SOURCE_REPOSITORY_URL))),
+                            Intent(Intent.ACTION_VIEW, Uri.parse(releasesPageFor(RELEASE_REPOSITORY_URL))),
                         )
                     }
                 } else {
@@ -1138,12 +1137,11 @@ private fun AboutContent(
         modifier = Modifier.padding(top = 6.dp),
     )
     SecondaryButton(
-        label = "Open the repository",
+        label = "Browse releases",
         onClick = {
-            // A phone with no browser gets nothing rather than a crash: an optional credit must not be
-            // able to take the Settings screen down.
+            // The About screen also works on a phone without a browser.
             runCatching {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_REPOSITORY_URL)))
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("$RELEASE_REPOSITORY_URL/releases")))
             }
         },
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),

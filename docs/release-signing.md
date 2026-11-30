@@ -106,6 +106,18 @@ one recorded below.
 4. Each phone updates in place from the release page (`adb install -r`, or the download plus the system
    installer). Uninstalling first is what discards the log — never do it to make a build fit.
 
+### Moving delivery to the public releases repository
+
+For `v1.8.4`, build with the existing release key and production `firebase.properties`.
+Verify the APK against the release certificate above and install it in place on a phone.
+Publish that same file, tag name, and SHA-256 in `joelm3103/bl-releases` first, then in
+`joelm3103/baby-app`. GitHub needs a commit to tag in the release repository. If it is still empty,
+initialize `main` with an empty commit before creating the release.
+
+Phones on `1.8.2` and `1.8.3` discover the transition through `baby-app`. Once both phones have
+installed `1.8.4`, use Settings → About → Check now to verify each can reach the new repository.
+After that, the source repository can go private and future APKs can be published only to `bl-releases`.
+
 ### Released artifacts
 
 Recorded so a phone's copy can be checked against the page. Every file is signed by the certificate above.
@@ -118,6 +130,7 @@ Recorded so a phone's copy can be checked against the page. Every file is signed
 | `v1.8.0` | — never released; superseded the same day it was built | 14 781 151 | `7dca5480bbab07bb3af4c9efbfa81f93279ef45276d6dbc7571335ecb0f72be0` |
 | `v1.8.1` | `BabyLog-1.8.1.apk` | 14 781 151 | `95496bbb98417bbe41fd2e8bdfae4712fd6c19eef4e6fe151a863ccae11004c1` |
 | `v1.8.2` | `BabyLog-1.8.2.apk` | 14 781 151 | `1ddd5f09e62b7718d4431d15ff8135eb114593cc6e12113f29b59af0604572f4` |
+| `v1.8.4` | `BabyLog-1.8.4.apk` | 14 797 539 | `9be03e05493a21a01e92ddb7e8f0c7832ec644d469a8ea907695413aa761aedd` |
 
 ### App Distribution is retired
 
@@ -126,11 +139,9 @@ the console has not been delivered" is retired with it: a release page with the 
 the delivery. `versionCode` still only ever rises, and nothing automates the comparison any more — which is
 exactly why the number must not be handled loosely.
 
-The app's own update check (ADR-0003) reads the newest release from GitHub once a day and can offer its
-page; nothing is downloaded or installed by the app. The repository is **public**, verified 2026-11-10 by an
-unauthenticated `curl` (`releases/latest` answers `200` with `tag_name v1.7.2`), so the check can see a
-release — which is the premise ADR-0003 has always assumed and the one thing a release must not break by
-turning the repository private again.
+The app's update check (ADR-0003) reads the newest release from GitHub once a day and can open its page
+for manual download and installation. The repository serving updates must allow unauthenticated access.
+Builds through `1.8.3` check `baby-app`. Starting with `1.8.4`, they check `bl-releases`.
 
 ## Cutting a tag
 

@@ -1,6 +1,6 @@
 package app.babylog.data.update
 
-import app.babylog.domain.SOURCE_REPOSITORY_URL
+import app.babylog.domain.RELEASE_REPOSITORY_URL
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -170,7 +170,7 @@ fun parseRelease(json: String): ReleaseInfo? = runCatching {
  * that there are no trackers.
  */
 class GitHubUpdateSource(
-    private val repositoryUrl: String = SOURCE_REPOSITORY_URL,
+    private val repositoryUrl: String = RELEASE_REPOSITORY_URL,
     private val connectTimeoutMs: Int = 5_000,
     private val readTimeoutMs: Int = 5_000,
 ) : UpdateSource {

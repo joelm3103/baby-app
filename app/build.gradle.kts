@@ -25,7 +25,7 @@ plugins {
  * screen. The owner asked for `%appname%-%appversion%` on 2026-11-05, so the artifact and the build agree by
  * construction rather than by care.
  */
-val appVersionName = "1.8.3"
+val appVersionName = "1.8.4"
 
 val firebaseProperties = Properties().apply {
     val file = rootProject.file("firebase.properties")
@@ -151,7 +151,8 @@ android {
         // Android's own page for the `reminders` channel, because a channel's sound is immutable once
         // created and the app therefore cannot pick one. Another entry point to something that already
         // exists — one channel, one unchanged notification — so PATCH; code 41 installs in place over 1.8.2.
-        versionCode = 41
+        // 1.8.4 is Phase 33, the transition to the public APK release repository.
+        versionCode = 42
         versionName = appVersionName
 
         // Empty strings when no local firebase.properties is present, which is exactly how the app

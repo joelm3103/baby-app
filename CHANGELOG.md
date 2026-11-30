@@ -17,6 +17,21 @@ per day the work landed, instead of everything accumulating in one unreleased bl
 > version headers. Until `1.0.0`, a `0.MINOR` bump is a new capability and a `0.PATCH` bump is fixes and
 > polish only, with `versionCode` sequential per rung. Nothing is tagged: tags are kept for releases.
 
+## [2026-11-30]
+
+**In short:**
+
+- BabyLog checks the public `joelm3103/bl-releases` repository for updates, so APK delivery can continue when the source repository goes private.
+
+### Versions
+
+- `1.8.4` / versionCode 42 — Phase 33, the release repository transition. A patch release for the update destination and About links.
+
+### Changed
+
+- Settings → About opens APK releases in `bl-releases`. The automatic and manual update checks use the same repository.
+- The transition APK is intended for both repositories so phones on `1.8.2` and `1.8.3` can discover it before the source repository goes private.
+
 ## [2026-11-23]
 
 **In short:**
